@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartVault Bank</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Navbar -->
+    <nav class="navbar">
+        <div class="navbar-left">
+            <div class="logo">
+                <i class="fa-solid fa-vault"></i> SmartVault Bank
+            </div>
+        </div>
+        <div class="navbar-center">
+            <div class="search-bar">
+                <i class="fa-solid fa-search search-icon"></i>
+                <input type="text" placeholder="Search transactions, lockers...">
+            </div>
+        </div>
+        <div class="navbar-right">
+            <div class="nav-icon notification">
+                <i class="fa-regular fa-bell"></i>
+                <span class="badge">3</span>
+            </div>
+            <div class="nav-icon profile">
+                <img src="https://ui-avatars.com/api/?name=John+Doe&background=0D47A1&color=fff" alt="Profile avatar">
+            </div>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <ul class="menu">
+                <li class="menu-item active" data-target="dashboard">
+                    <i class="fa-solid fa-house"></i> Dashboard
+                </li>
+                <li class="menu-item" data-target="accounts">
+                    <i class="fa-solid fa-wallet"></i> Accounts
+                </li>
+                <li class="menu-item" data-target="transactions">
+                    <i class="fa-solid fa-list-ul"></i> Transactions
+                </li>
+                <li class="menu-item feature-highlight" data-target="smart-lockers">
+                    <i class="fa-solid fa-lock"></i> Smart Lockers
+                </li>
+                <li class="menu-item" data-target="shared-lockers">
+                    <i class="fa-solid fa-users"></i> Shared Lockers
+                </li>
+                <li class="menu-item" data-target="ai-insights">
+                    <i class="fa-solid fa-lightbulb"></i> AI Insights
+                </li>
+                <li class="menu-item" data-target="budget-planner">
+                    <i class="fa-solid fa-chart-pie"></i> Budget Planner
+                </li>
+                <li class="menu-item" data-target="inflation-lab">
+                    <i class="fa-solid fa-chart-line"></i> Inflation Lab
+                </li>
+                <li class="menu-item" data-target="calculators">
+                    <i class="fa-solid fa-calculator"></i> Calculators
+                </li>
+                <li class="menu-item" data-target="settings">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="page-section active">
+                <div class="dashboard-header">
+                    <h1 id="welcomeTitle">Welcome to SmartVault Bank</h1>
+                    <p id="welcomeSubtitle">Start by adding your first account and balance.</p>
+                </div>
+                
+                <div class="dashboard-top-cards">
+                    <!-- Balance Card -->
+                    <div class="card balance-card">
+                        <div class="card-header">
+                            <h3>Total Balance</h3>
+                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                        </div>
+                        <div class="balance-amount" id="totalBalanceValue">₹0.00</div>
+                        <div class="balance-subtext text-success">
+                            <i class="fa-solid fa-arrow-trend-up"></i> +2.4% this month
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="card quick-actions-card">
+                        <h3>Quick Actions</h3>
+                        <div class="actions-grid">
+                            <button class="action-btn" id="transferMoneyBtn">
+                                <span class="icon-circle"><i class="fa-solid fa-paper-plane"></i></span>
+                                Transfer Money
+                            </button>
+                            <button class="action-btn" id="addToLockerBtn">
+                                <span class="icon-circle"><i class="fa-solid fa-plus"></i></span>
+                                Add to Locker
+                            </button>
+                            <button class="action-btn btn-primary" onclick="openLockerModal()">
+                                <span class="icon-circle"><i class="fa-solid fa-lock"></i></span>
+                                New Locker
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Recent Transactions -->
+                    <div class="card recent-transactions">
+                        <div class="card-header">
+                            <h3>Recent Transactions</h3>
+                            <a href="#" class="view-all">View All</a>
+                        </div>
+                        <ul class="transaction-list" id="recentTransactionsList"></ul>
+                    </div>
+
+                    <!-- AI Insights Snippet -->
+                    <div class="card ai-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-sparkles ai-icon"></i> AI Insights</h3>
+                        </div>
+                        <div class="ai-suggestion">
+                            <div class="ai-icon-large"><i class="fa-solid fa-piggy-bank"></i></div>
+                            <div class="ai-text">
+                                <h4>Great saving potential!</h4>
+                                <p>Based on your spending, you can save an extra ₹2,000 this week by reducing dining out.</p>
+                                <button class="btn btn-outline btn-sm mt-2">Move to Locker</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Smart Lockers Section -->
+            <section id="smart-lockers" class="page-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Smart Lockers</h2>
+                        <p>Segment your savings with digital lockers.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openLockerModal()">
+                        <i class="fa-solid fa-plus"></i> Create Locker
+                    </button>
+                </div>
+
+                <div class="lockers-grid" id="smartLockersGrid"></div>
+            </section>
+            
+            <section id="accounts" class="page-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Accounts</h2>
+                        <p>Overview of your connected accounts.</p>
+                    </div>
+                </div>
+                <div class="dashboard-top-cards">
+                    <div class="card">
+                        <h3>Savings Account</h3>
+                        <p class="label" id="savingsLabel">Savings account</p>
+                        <div class="balance-amount" id="savingsBalanceValue">₹3,20,000.00</div>
+                    </div>
+                    <div class="card">
+                        <h3>Current Account</h3>
+                        <p class="label" id="currentLabel">Current account</p>
+                        <div class="balance-amount" id="currentBalanceValue">₹1,32,000.00</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Manage Accounts</h3>
+                    </div>
+                    <form id="accountManageForm" class="inline-form">
+                        <div class="form-group">
+                            <label for="manageAccountType">Account Type</label>
+                            <select id="manageAccountType" required>
+                                <option value="savings">Savings Account</option>
+                                <option value="current">Current Account</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="manageAmount">Add Money (₹)</label>
+                            <input type="number" id="manageAmount" placeholder="1000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="setPrimary">Set as Primary</label>
+                            <select id="setPrimary">
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                        <div class="form-group action-field">
+                            <button type="submit" class="btn btn-primary">Update Account</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+            <section id="transactions" class="page-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Transactions</h2>
+                        <p>Track every credit and debit in one place.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="table-wrap">
+                        <table class="tx-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            <section id="shared-lockers" class="page-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Shared Lockers</h2>
+                        <p>Save together with family and friends.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Create Shared Locker</h3></div>
+                    <form id="createSharedLockerForm" class="inline-form">
+                        <div class="form-group">
+                            <label>Locker Name</label>
+                            <input type="text" id="sharedLockerName" placeholder="Trip with Friends" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Invite Phone Numbers</label>
+                            <input type="text" id="sharedPhones" placeholder="+919999111222,+919888777666">
+                        </div>
+                        <div class="form-group">
+                            <label>Invite Note</label>
+                            <input type="text" id="sharedNote" placeholder="Join my locker and contribute!">
+                        </div>
+                        <div class="form-group action-field">
+                            <button type="submit" class="btn btn-primary">Create & Send Links</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Accept Invite</h3></div>
+                    <form id="acceptInviteForm" class="inline-form">
+                        <div class="form-group">
+                            <label>Invite Token</label>
+                            <input type="text" id="inviteToken" placeholder="paste token from invite link" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Member Name</label>
+                            <input type="text" id="inviteMemberName" placeholder="e.g. Riya" required>
+                        </div>
+                        <div class="form-group action-field">
+                            <button type="submit" class="btn btn-outline">Accept Invite</button>
+                        </div>
+                    </form>
+                </div>
+                <div id="sharedLockersGrid" class="lockers-grid"></div>
+            </section>
+            <section id="ai-insights" class="page-section">
+                <div class="section-header">
+                    <div>
+                        <h2>AI Insights</h2>
+                        <p>Smart suggestions based on your spending patterns.</p>
+                    </div>
+                </div>
+                <div id="aiInsightsList" class="dashboard-grid"></div>
+            </section>
+            <section id="budget-planner" class="page-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Personal Budget Planner</h2>
+                        <p>Plan how to distribute your monthly salary.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <form id="budgetPageForm" class="calc-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Monthly Salary (₹)</label>
+                                <input type="number" id="bpSalary" placeholder="50000">
+                            </div>
+                            <div class="form-group">
+                                <label>Budget Formula</label>
+                                <select id="bpFormula">
+                                    <option value="50-30-20">50-30-20 (Needs-Investments-Savings)</option>
+                                    <option value="60-20-20">60-20-20 (Needs-Investments-Savings)</option>
+                                    <option value="70-20-10">70-20-10 (Needs-Investments-Savings)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary calc-submit">Calculate Budget</button>
+                    </form>
+                    <div id="budgetPageResult" class="budget-chart-wrap"></div>
+                </div>
+            </section>
+            <section id="inflation-lab" class="page-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Inflation Impact</h2>
+                        <p>Compare nominal vs real returns after inflation.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <form id="inflationPageForm" class="calc-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Investment Amount (₹)</label>
+                                <input type="number" id="ipAmount" placeholder="10000" value="10000">
+                            </div>
+                            <div class="form-group">
+                                <label>Expected Return Rate (% p.a.)</label>
+                                <input type="number" id="ipReturn" placeholder="8" value="8" step="0.1">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Inflation Rate (% p.a.)</label>
+                                <input type="number" id="ipInflation" placeholder="5.4" value="5.4" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label>Investment Period (years)</label>
+                                <input type="number" id="ipYears" placeholder="10" value="10">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary calc-submit">
+                            <i class="fa-solid fa-chart-column"></i> Calculate Impact
+                        </button>
+                    </form>
+                    <div id="inflationPageResult" class="inflation-chart-wrap"></div>
+                </div>
+            </section>
+            <section id="calculators" class="page-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Financial Calculators</h2>
+                        <p>Plan your savings, goals, and investments.</p>
+                    </div>
+                </div>
+                <div class="calc-layout card">
+                    <aside class="calc-sidebar">
+                        <h3>All Calculators</h3>
+                        <ul class="calc-menu">
+                            <li class="calc-nav-item active" data-calc="compound"><i class="fa-solid fa-percent"></i> Compound Interest</li>
+                            <li class="calc-nav-item" data-calc="sip"><i class="fa-solid fa-chart-line"></i> SIP Calculator</li>
+                            <li class="calc-nav-item" data-calc="emi"><i class="fa-solid fa-money-check-dollar"></i> EMI Calculator</li>
+                            <li class="calc-nav-item" data-calc="fd"><i class="fa-solid fa-piggy-bank"></i> Fixed Deposit</li>
+                            <li class="calc-nav-item" data-calc="simple"><i class="fa-solid fa-calculator"></i> Simple Interest</li>
+                            <li class="calc-nav-item" data-calc="tax"><i class="fa-solid fa-file-invoice-dollar"></i> Income Tax</li>
+                            <li class="calc-nav-item" data-calc="salary"><i class="fa-solid fa-coins"></i> Salary Breakup</li>
+                            <li class="calc-nav-item" data-calc="loan"><i class="fa-solid fa-building-columns"></i> Loan Eligibility</li>
+                        </ul>
+                    </aside>
+                    <div class="calc-main">
+                        <!-- Compound Interest -->
+                        <div class="calc-panel active" id="calc-compound">
+                            <h3>Compound Interest Calculator</h3>
+                            <p class="calc-subtitle">See how your investment grows over time.</p>
+                            <form id="compoundForm" class="calc-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Principal Amount (₹)</label>
+                                        <input type="number" id="ciPrincipal" placeholder="100000" value="100000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Interest Rate (% p.a.)</label>
+                                        <input type="number" id="ciRate" placeholder="8" value="8" step="0.1">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Time Period (years)</label>
+                                        <input type="number" id="ciYears" placeholder="10" value="10">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Compounding Frequency</label>
+                                        <select id="ciFreq">
+                                            <option value="1">Annually</option>
+                                            <option value="4">Quarterly</option>
+                                            <option value="12">Monthly</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary calc-submit">
+                                    <i class="fa-solid fa-calculator"></i> Calculate
+                                </button>
+                            </form>
+                            <div class="calc-result" id="ciResult"></div>
+                        </div>
+
+                        <!-- SIP Calculator -->
+                        <div class="calc-panel" id="calc-sip">
+                            <h3>SIP Calculator</h3>
+                            <p class="calc-subtitle">Estimate future value of monthly SIP investments.</p>
+                            <form id="sipForm" class="calc-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Monthly SIP (₹)</label>
+                                        <input type="number" id="sipAmount" placeholder="5000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Expected Return Rate (% p.a.)</label>
+                                        <input type="number" id="sipRate" placeholder="12" value="12" step="0.1">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Investment Period (years)</label>
+                                        <input type="number" id="sipYears" placeholder="10">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary calc-submit">Calculate SIP</button>
+                            </form>
+                            <div class="calc-result" id="sipResult"></div>
+                        </div>
+
+                        <!-- EMI Calculator -->
+                        <div class="calc-panel" id="calc-emi">
+                            <h3>EMI Calculator</h3>
+                            <p class="calc-subtitle">Plan your loan repayments.</p>
+                            <form id="emiForm" class="calc-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Loan Amount (₹)</label>
+                                        <input type="number" id="emiPrincipal" placeholder="500000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Interest Rate (% p.a.)</label>
+                                        <input type="number" id="emiRate" placeholder="9" step="0.1">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Tenure (years)</label>
+                                        <input type="number" id="emiYears" placeholder="5">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary calc-submit">Calculate EMI</button>
+                            </form>
+                            <div class="calc-result" id="emiResult"></div>
+                        </div>
+
+                        <!-- Fixed Deposit -->
+                        <div class="calc-panel" id="calc-fd">
+                            <h3>Fixed Deposit Calculator</h3>
+                            <p class="calc-subtitle">Estimate maturity value of your FD.</p>
+                            <form id="fdForm" class="calc-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Deposit Amount (₹)</label>
+                                        <input type="number" id="fdAmount" placeholder="100000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Interest Rate (% p.a.)</label>
+                                        <input type="number" id="fdRate" placeholder="7" step="0.1">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Tenure (years)</label>
+                                        <input type="number" id="fdYears" placeholder="5">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary calc-submit">Calculate FD</button>
+                            </form>
+                            <div class="calc-result" id="fdResult"></div>
+                        </div>
+
+                        <!-- Simple Interest -->
+                        <div class="calc-panel" id="calc-simple">
+                            <h3>Simple Interest Calculator</h3>
+                            <p class="calc-subtitle">Quick simple interest calculation.</p>
+                            <form id="siForm" class="calc-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Principal (₹)</label>
+                                        <input type="number" id="siPrincipal" placeholder="100000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Interest Rate (% p.a.)</label>
+                                        <input type="number" id="siRate" placeholder="8" step="0.1">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Time (years)</label>
+                                        <input type="number" id="siYears" placeholder="3">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary calc-submit">Calculate</button>
+                            </form>
+                            <div class="calc-result" id="siResult"></div>
+                        </div>
+
+                        <!-- Income Tax (very simple slab example) -->
+                        <div class="calc-panel" id="calc-tax">
+                            <h3>Income Tax Estimator (India, basic)</h3>
+                            <p class="calc-subtitle">Rudimentary estimate under a simple slab structure.</p>
+                            <form id="taxForm" class="calc-form">
+                                <div class="form-group">
+                                    <label>Annual Income (₹)</label>
+                                    <input type="number" id="taxIncome" placeholder="800000">
+                                </div>
+                                <button type="submit" class="btn btn-primary calc-submit">Estimate Tax</button>
+                            </form>
+                            <div class="calc-result" id="taxResult"></div>
+                        </div>
+
+                        <!-- Salary Breakup -->
+                        <div class="calc-panel" id="calc-salary">
+                            <h3>Salary Breakup</h3>
+                            <p class="calc-subtitle">Split your CTC into basic components.</p>
+                            <form id="salaryForm" class="calc-form">
+                                <div class="form-group">
+                                    <label>Annual CTC (₹)</label>
+                                    <input type="number" id="salCtc" placeholder="600000">
+                                </div>
+                                <button type="submit" class="btn btn-primary calc-submit">Breakup</button>
+                            </form>
+                            <div class="calc-result" id="salaryResult"></div>
+                        </div>
+
+                        <div class="calc-panel" id="calc-loan">
+                            <h3>Loan Eligibility Calculator</h3>
+                            <p class="calc-subtitle">Estimate eligible loan amount based on salary and obligations.</p>
+                            <form id="loanForm" class="calc-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Monthly Salary (₹)</label>
+                                        <input type="number" id="loanSalary" placeholder="60000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Monthly Existing EMIs (₹)</label>
+                                        <input type="number" id="loanObligations" placeholder="10000">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Interest Rate (% p.a.)</label>
+                                        <input type="number" id="loanRate" value="9" step="0.1">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Tenure (years)</label>
+                                        <input type="number" id="loanTenure" value="20">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary calc-submit">Check Eligibility</button>
+                            </form>
+                            <div class="calc-result" id="loanResult"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="settings" class="page-section"><h2>Settings</h2><p>Profile and app configuration.</p></section>
+        </main>
+    </div>
+
+    <!-- Login / Start Session Modal -->
+    <div id="loginModal" class="modal-overlay active">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome to SmartVault Bank</h2>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="customerName">Your Name</label>
+                    <input type="text" id="customerName" placeholder="e.g., John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="accountType">Account Type</label>
+                    <select id="accountType" required>
+                        <option value="">Select type</option>
+                        <option value="savings">Savings Account</option>
+                        <option value="current">Current Account</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="initialAmount">Initial Deposit (₹)</label>
+                    <input type="number" id="initialAmount" placeholder="5000" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Start Banking</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Locker Modal -->
+    <div id="createLockerModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create a Smart Locker</h2>
+                <button class="close-btn" onclick="closeLockerModal()"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <form id="createLockerForm" onsubmit="handleLockerSubmit(event)">
+                <div class="form-group">
+                    <label for="lockerName">Locker Name</label>
+                    <input type="text" id="lockerName" placeholder="e.g., Emergency Fund" required>
+                </div>
+                <div class="form-group">
+                    <label for="targetAmount">Target Amount (₹)</label>
+                    <input type="number" id="targetAmount" placeholder="10000" required>
+                </div>
+                <div class="form-group">
+                    <label for="deadline">Goal Deadline</label>
+                    <input type="date" id="deadline" required>
+                </div>
+                <div class="form-group">
+                    <label>Lock Type</label>
+                    <div class="radio-group">
+                        <label class="radio-card">
+                            <input type="radio" name="lockType" value="flexible" checked>
+                            <div class="radio-content">
+                                <i class="fa-solid fa-unlock"></i>
+                                <span>Flexible (Can withdraw anytime)</span>
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="lockType" value="strict">
+                            <div class="radio-content">
+                                <i class="fa-solid fa-lock"></i>
+                                <span>Strict (Penalty for early withdraw)</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeLockerModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Locker</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK (Modular) -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>
